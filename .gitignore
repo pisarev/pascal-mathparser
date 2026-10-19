@@ -19,5 +19,6 @@ lib/
 bin/
 __history/
 __recovery/
+packages/delphi/build/
 
 !packages/delphi/CrossPascalPlatforms.res

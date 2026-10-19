@@ -297,6 +297,34 @@ quotes have to stay, since the switches carry semicolons.
 `dcc64` is not on the path by default - it lives in the `bin` folder of the
 installation, and `rsvars.bat` there puts it on the path of the current prompt.
 
+### With Delphi, in the IDE
+
+Open `packages\delphi\CrossPascal.groupproj`. Select `Release` and the same
+Windows platform for all three projects, then use `Project -> Build All Projects`.
+The group builds the core, JIT and design-time packages in that order. The supplied
+`.dproj` files include the relative source and include paths; no global library
+path changes are needed to build them.
+
+BPL and DCP files use the output directories configured in Delphi. By default,
+these are `$(BDSCOMMONDIR)\Bpl` and `$(BDSCOMMONDIR)\Dcp` for Win32, with a
+`Win64` subdirectory for Win64. DCU files stay in
+`packages\delphi\build\<platform>\<configuration>`.
+
+To install the components, use the platform matching the IDE: Win32 for the
+32-bit IDE, Win64 for the 64-bit IDE. Right-click `crosspascal_parser_dsgn` in
+the project group and select `Install`.
+
+If installation reports "The specified module could not be found" while the
+design-time BPL exists, check that the matching core and JIT BPL files are in
+the configured package output directory and that this directory is on the
+IDE's `PATH`. This matters when Delphi's environment or output directories
+have been customized. The compiler's source search path does not control
+runtime package loading.
+
+When opening an individual package, open its supplied `.dproj` file. Build
+`crosspascal_parser` before `crosspascal_parserjit`, and both before
+`crosspascal_parser_dsgn`, using the same platform and configuration.
+
 ### With Delphi, by script
 
 The design-time packages are built for you:

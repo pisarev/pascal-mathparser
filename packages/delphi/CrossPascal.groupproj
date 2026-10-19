@@ -1,0 +1,26 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><ProjectGuid>{EBEE31FF-30C6-4DED-A4A8-6507D3179B72}</ProjectGuid></PropertyGroup>
+  <ItemGroup>
+    <Projects Include="crosspascal_parser.dproj"><Dependencies></Dependencies></Projects>
+    <Projects Include="crosspascal_parserjit.dproj"><Dependencies>crosspascal_parser.dproj</Dependencies></Projects>
+    <Projects Include="crosspascal_parser_dsgn.dproj"><Dependencies>crosspascal_parser.dproj;crosspascal_parserjit.dproj</Dependencies></Projects>
+  </ItemGroup>
+  <ProjectExtensions>
+    <Borland.Personality>Default.Personality.12</Borland.Personality>
+    <Borland.ProjectType/>
+    <BorlandProject><Default.Personality/></BorlandProject>
+  </ProjectExtensions>
+  <Target Name="crosspascal_parser"><MSBuild Projects="crosspascal_parser.dproj" Targets=""/></Target>
+  <Target Name="crosspascal_parser:Clean"><MSBuild Projects="crosspascal_parser.dproj" Targets="Clean"/></Target>
+  <Target Name="crosspascal_parser:Make"><MSBuild Projects="crosspascal_parser.dproj" Targets="Make"/></Target>
+  <Target Name="crosspascal_parserjit"><MSBuild Projects="crosspascal_parserjit.dproj" Targets=""/></Target>
+  <Target Name="crosspascal_parserjit:Clean"><MSBuild Projects="crosspascal_parserjit.dproj" Targets="Clean"/></Target>
+  <Target Name="crosspascal_parserjit:Make"><MSBuild Projects="crosspascal_parserjit.dproj" Targets="Make"/></Target>
+  <Target Name="crosspascal_parser_dsgn"><MSBuild Projects="crosspascal_parser_dsgn.dproj" Targets=""/></Target>
+  <Target Name="crosspascal_parser_dsgn:Clean"><MSBuild Projects="crosspascal_parser_dsgn.dproj" Targets="Clean"/></Target>
+  <Target Name="crosspascal_parser_dsgn:Make"><MSBuild Projects="crosspascal_parser_dsgn.dproj" Targets="Make"/></Target>
+  <Target Name="Build"><CallTarget Targets="crosspascal_parser;crosspascal_parserjit;crosspascal_parser_dsgn"/></Target>
+  <Target Name="Clean"><CallTarget Targets="crosspascal_parser:Clean;crosspascal_parserjit:Clean;crosspascal_parser_dsgn:Clean"/></Target>
+  <Target Name="Make"><CallTarget Targets="crosspascal_parser:Make;crosspascal_parserjit:Make;crosspascal_parser_dsgn:Make"/></Target>
+  <Import Project="$(BDS)\Bin\CodeGear.Group.Targets"/>
+</Project>
